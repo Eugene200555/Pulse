@@ -8,7 +8,51 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b0e0a'/%3E%3Ccircle cx='90' cy='90' r='58' fill='%23161d12' stroke='%23b8f324' stroke-opacity='0.35' stroke-width='4'/%3E%3Cpath d='M98 42L54 98h34l-6 40 44-56H90l8-40z' fill='%23b8f324'/%3E%3C/svg%3E">
+  <link id="apple-icon" rel="apple-touch-icon" sizes="180x180" href="">
+  <link id="favicon-icon" rel="icon" type="image/png" sizes="180x180" href="">
+  <script>
+    // Генерируем растровую PNG-иконку 180x180, т.к. iOS Safari часто игнорирует SVG в apple-touch-icon
+    (function createAppIcon() {
+      try {
+        const size = 180;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Тёмный фон приложения
+        ctx.fillStyle = '#0b0e0a';
+        ctx.fillRect(0, 0, size, size);
+
+        // Внутренний круг-подложка
+        ctx.beginPath();
+        ctx.arc(90, 90, 62, 0, Math.PI * 2);
+        ctx.fillStyle = '#161d12';
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = 'rgba(184, 243, 36, 0.45)';
+        ctx.stroke();
+
+        // Неоново-салатовая молния «ПУЛЬС»
+        ctx.beginPath();
+        ctx.moveTo(99, 40);
+        ctx.lineTo(52, 99);
+        ctx.lineTo(88, 99);
+        ctx.lineTo(81, 140);
+        ctx.lineTo(128, 81);
+        ctx.lineTo(92, 81);
+        ctx.closePath();
+        ctx.fillStyle = '#b8f324';
+        ctx.fill();
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const appleLink = document.getElementById('apple-icon');
+        const favLink = document.getElementById('favicon-icon');
+        if (appleLink) appleLink.href = dataUrl;
+        if (favLink) favLink.href = dataUrl;
+      } catch (e) {}
+    })();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ПУЛЬС">
